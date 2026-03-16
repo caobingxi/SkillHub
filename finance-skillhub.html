@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问财SkillHub - 金融技能中心</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=SF+Pro+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #165dff;
+            --primary-dark: #0d42cc;
+            --accent-color: #00b42a;
+            --accent-gradient: linear-gradient(135deg, #165dff 0%, #00b42a 100%);
+            --bg-primary: #f5f6f7;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f0f2f5;
+            --text-primary: #1d2129;
+            --text-secondary: #4e5969;
+            --text-muted: #8696a9;
+            --border-color: #e5e6eb;
+            --border-light: #c9cdd4;
+            --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.12);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Noto Sans SC', 'SF Pro Display', sans-serif; background: var(--bg-primary); color: var(--text-primary); min-height: 100vh; line-height: 1.6; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+        header { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 1000; width: calc(100% - 32px); max-width: 1200px; background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(20px); border: 1px solid var(--border-color); border-radius: 16px; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08); }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+        .header-left { display: flex; align-items: center; gap: 12px; }
+        .header-nav { display: flex; gap: 8px; }
+        .nav-tab { padding: 8px 20px; font-size: 14px; font-weight: 500; color: var(--text-secondary); text-decoration: none; border-radius: var(--radius-md); transition: all 0.2s ease; }
+        .nav-tab:hover { color: var(--primary-color); background: rgba(22, 93, 255, 0.08); }
+        .nav-tab.active { color: #fff; background: var(--primary-color); }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-icon { width: 36px; height: 36px; background: var(--accent-gradient); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; color: #fff; }
+        .logo-text { font-size: 20px; font-weight: 600; color: var(--text-primary); }
+        .logo-sub { font-size: 13px; font-weight: 600; color: var(--text-muted); margin-left: 8px; padding-left: 16px; border-left: 1px solid var(--border-color); }
+        main { padding: 112px 0 80px; }
+        .hero-section { display: flex; align-items: center; padding: 80px 0 100px; gap: 40px; }
+        .hero-left { flex: 1; }
+        .hero-right { width: 400px; flex-shrink: 0; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: rgba(22, 93, 255, 0.1); border: 1px solid rgba(22, 93, 255, 0.25); border-radius: var(--radius-xl); font-size: 13px; color: var(--primary-color); margin-bottom: 24px; }
+        .hero-badge-dot { width: 8px; height: 8px; background: var(--primary-color); border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .hero-title { font-size: 52px; font-weight: 800; line-height: 1.15; margin-bottom: 20px; color: #000000; }
+        .hero-title span { background: linear-gradient(90deg, #165dff 0%, #00b42a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .hero-subtitle { font-size: 18px; color: #4a5568; max-width: 600px; margin: 0 auto 40px; line-height: 1.7; }
+        .hero-stats { display: none; }
+        .hero-right-card { background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+        .hero-right-title { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
+        .hero-right-item { margin-bottom: 16px; }
+        .hero-right-item-title { font-size: 13px; font-weight: 600; color: var(--primary-color); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+        .hero-right-item-title svg { width: 16px; height: 16px; }
+        .hero-right-code { background: #f5f6f7; border-radius: 8px; padding: 12px; color: #333; font-size: 12px; line-height: 1.5; flex: 1; display: flex; align-items: center; justify-content: space-between; }
+        .hero-right-code code { color: #165dff; }
+        .hero-right-code .cmd { color: #165dff; }
+        .hero-right-copy { padding: 6px 12px; font-size: 12px; color: var(--primary-color); background: transparent; border: 1px solid var(--primary-color); border-radius: 6px; cursor: pointer; }
+        .hero-right-copy:hover { background: rgba(22,93,255,0.1); }
+        .stat-item { text-align: center; }
+        .stat-value { font-size: 42px; font-weight: 700; background: var(--accent-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .stat-label { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+        .hero-actions { display: flex; gap: 16px; }
+        .hero-btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 32px; font-size: 15px; font-weight: 600; text-decoration: none; border-radius: 50px; transition: all 0.3s ease; }
+        .hero-btn.active { background: linear-gradient(90deg, #165dff 0%, #00b42a 100%); color: #fff; box-shadow: 0 4px 16px rgba(22, 93, 255, 0.3); }
+        .hero-btn:not(.active) { background: #fff; color: #4a5568; border: 1px solid #e5e6eb; }
+        .hero-btn:not(.active):hover { border-color: #165dff; color: #165dff; }
+        .skills-section { margin-bottom: 48px; }
+        .about-section { padding: 80px 0; text-align: center; }
+        .about-header { max-width: 700px; margin: 0 auto; }
+        .about-subtitle { font-size: 14px; color: var(--text-muted); margin-bottom: 12px; }
+        .about-title { font-size: 36px; font-weight: 700; color: #000; margin-bottom: 20px; }
+        .about-desc { font-size: 16px; color: var(--text-secondary); line-height: 1.7; }
+        .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+        .section-title { display: flex; align-items: center; gap: 12px; }
+        .section-title h2 { font-size: 24px; font-weight: 600; }
+        .section-title .badge { padding: 4px 12px; font-size: 12px; font-weight: 600; background: var(--accent-gradient); border-radius: var(--radius-xl); color: #fff; }
+        .official-section { padding: 24px; background: linear-gradient(135deg, rgba(22, 93, 255, 0.04) 0%, rgba(0, 180, 42, 0.02) 100%); border: 1px solid rgba(22, 93, 255, 0.15); border-radius: var(--radius-xl); margin-bottom: 32px; }
+        .official-label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: var(--primary-color); border-radius: var(--radius-md); font-size: 12px; font-weight: 600; color: #fff; margin-bottom: 20px; }
+        .skill-categories { display: none; }
+        .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .skill-card { display: flex; padding: 20px; background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius-lg); cursor: pointer; transition: all 0.3s ease; }
+        .skill-card:hover { transform: translateY(-2px); border-color: var(--primary-color); box-shadow: var(--shadow-hover); }
+        .skill-icon { width: 56px; height: 56px; min-width: 56px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 28px; margin-right: 16px; }
+        .skill-icon.official { background: linear-gradient(135deg, #165dff 0%, #0d47a1 100%); }
+        .skill-icon.external { background: linear-gradient(135deg, #374151 0%, #1f2937 100%); }
+        .skill-content { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+        .skill-title-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+        .skill-title { font-size: 16px; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .skill-badge { padding: 3px 10px; font-size: 11px; font-weight: 600; border-radius: var(--radius-md); text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; }
+        .skill-badge.official { background: rgba(0, 180, 42, 0.12); color: #00b42a; }
+        .skill-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.5; word-break: break-all; }
+        footer { padding: 40px 0; border-top: 1px solid var(--border-color); text-align: center; }
+        .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 16px; }
+        .footer-link { font-size: 14px; color: var(--text-muted); text-decoration: none; }
+        .footer-link:hover { color: var(--text-primary); }
+        .footer-copyright { font-size: 13px; color: var(--text-muted); }
+        .skill-modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 2000; background: rgba(0, 0, 0, 0.5); align-items: center; justify-content: center; }
+        .skill-modal.active { display: flex; }
+        .modal-content { background: #fff; border-radius: 16px; width: 90%; max-width: 600px; max-height: 90vh; overflow: auto; position: relative; animation: modalIn 0.3s ease; }
+        @keyframes modalIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        .modal-header { display: flex; align-items: center; padding: 24px; border-bottom: 1px solid var(--border-color); }
+        .modal-icon { width: 56px; height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 28px; margin-right: 16px; }
+        .modal-icon.official { background: linear-gradient(135deg, #165dff 0%, #0d47a1 100%); }
+        .modal-icon.external { background: linear-gradient(135deg, #374151 0%, #1f2937 100%); }
+        .modal-title-wrap { flex: 1; }
+        .modal-title { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+        .modal-subtitle { font-size: 14px; color: var(--text-muted); }
+        .modal-close { width: 32px; height: 32px; border: none; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; border-radius: 8px; color: var(--text-muted); }
+        .modal-close:hover { background: var(--bg-primary); }
+        .modal-body { padding: 24px; }
+        .modal-desc-label { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px; }
+        .modal-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 24px; }
+        .modal-source { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
+        .modal-install-title { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
+        .install-method { margin-bottom: 20px; }
+        .install-method-title { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--primary-color); margin-bottom: 12px; }
+        .install-method-title svg { width: 18px; height: 18px; }
+        .install-prompt { background: #f5f6f7; border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+        .install-prompt code { display: block; font-size: 13px; line-height: 1.6; white-space: pre-wrap; word-break: break-all; color: var(--text-secondary); }
+        .copy-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; font-size: 13px; font-weight: 500; color: var(--primary-color); background: rgba(22, 93, 255, 0.1); border: none; border-radius: 8px; cursor: pointer; }
+        .copy-btn:hover { background: rgba(22, 93, 255, 0.2); }
+        .install-cmd { background: #1e1e1e; border-radius: 8px; padding: 16px; }
+        .install-cmd code { display: block; font-size: 13px; line-height: 1.6; color: #fff; }
+        @media (max-width: 1024px) { .skills-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) { .container { padding: 0 16px; } header { top: 8px; width: calc(100% - 16px); } .header-inner { height: 56px; } .hero-title { font-size: 32px; } .hero-stats { gap: 30px; } .stat-value { font-size: 28px; } .skills-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <div class="header-left">
+                    <a href="#" class="logo">
+                        <div class="logo-icon">问</div>
+                        <span class="logo-text">问财</span>
+                        <span class="logo-sub">SkillHub</span>
+                    </a>
+                </div>
+                <nav class="header-nav">
+                    <a href="#official" class="nav-tab active" data-tab="official">官方出品</a>
+                    <a href="#all" class="nav-tab" data-tab="all">全部技能</a>
+                    <a href="#about" class="nav-tab" data-tab="about">关于</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="container">
+            <section class="hero-section">
+                <div class="hero-left">
+                    <div class="hero-badge">
+                        <span class="hero-badge-dot"></span>
+                        100+ 金融技能已上线
+                    </div>
+                    <h1 class="hero-title">问财SkillHub，<br><span>专业的金融技能库</span></h1>
+                    <p class="hero-subtitle">汇聚同花顺官方与社区顶尖金融技能，让投资研究、数据分析、行情监控更智能、更高效</p>
+                    <div class="hero-actions">
+                        <a href="#official" class="hero-btn active" id="btnOfficial">查看官方出品</a>
+                        <a href="#all" class="hero-btn" id="btnAll">探索全部技能</a>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <div class="hero-right-card">
+                        <div class="hero-right-title">快速安装</div>
+                        <div class="hero-right-item">
+                            <div class="hero-right-item-title">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                                Agent 用户
+                            </div>
+                            <div class="hero-right-code">
+                                <span>复制下方提示词发送给AI助手安装</span>
+                                <span class="hero-right-copy" id="heroCopyPrompt">复制</span>
+                            </div>
+                        </div>
+                        <div class="hero-right-item">
+                            <div class="hero-right-item-title">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                                CLI 用户
+                            </div>
+                            <div class="hero-right-code">
+                                <span><code>npx</code> <span class="cmd">skillhub-cli install</span> [技能名称]</span>
+                                <span class="hero-right-copy" id="heroCopyCmd">复制</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="skills-section" id="official">
+                <div class="section-header">
+                    <div class="section-title">
+                        <h2>官方出品</h2>
+                        <span class="badge">官方</span>
+                    </div>
+                </div>
+                <div class="official-section">
+                    <div class="official-label">★ 同花顺官方出品</div>
+                    <div class="skills-grid" id="officialSkills"></div>
+                </div>
+            </section>
+            <section class="skills-section" id="all">
+                <div class="section-header">
+                    <div class="section-title">
+                        <h2>全部技能</h2>
+                        <span class="badge" id="totalCount">0</span>
+                    </div>
+                </div>
+                <div class="skills-grid" id="allSkills"></div>
+            </section>
+            <section class="about-section" id="about">
+                <div class="about-header">
+                    <p class="about-subtitle">关于问财SkillHub</p>
+                    <h2 class="about-title">专业的金融领域AI Skills社区</h2>
+                    <p class="about-desc">基于同花顺多年技术积累与数据积累打造的专业的金融Skills，同时也汇集了市场上主流的金融领域Skills，方便您一站式查找使用。</p>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer id="about">
+        <div class="container">
+            <div class="footer-copyright">浙江同花顺网络科技有限公司 © 版权所有 浙ICP备10056399号</div>
+            <div class="footer-links">
+                <a href="#" class="footer-link">使用协议</a>
+                <a href="#" class="footer-link">隐私政策</a>
+            </div>
+        </div>
+    </footer>
+    <div class="skill-modal" id="skillModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon" id="modalIcon"></div>
+                <div class="modal-title-wrap">
+                    <h3 class="modal-title" id="modalTitle"></h3>
+                    <p class="modal-subtitle" id="modalSubtitle"></p>
+                </div>
+                <button class="modal-close" id="modalClose">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <p class="modal-desc" id="modalDesc"></p>
+                <p class="modal-source" id="modalSource"></p>
+                <h4 class="modal-install-title">安装方式</h4>
+                <div class="install-method">
+                    <div class="install-method-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 16v-4M12 8h.01"/>
+                        </svg>
+                        Agent 用户（推荐）
+                    </div>
+                    <div class="install-prompt">
+                        <code id="installPrompt"></code>
+                        <button class="copy-btn" id="copyPromptBtn">复制</button>
+                    </div>
+                </div>
+                <div class="install-method">
+                    <div class="install-method-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="4 17 10 11 4 5"/>
+                            <line x1="12" y1="19" x2="20" y2="19"/>
+                        </svg>
+                        CLI 用户
+                    </div>
+                    <div class="install-cmd">
+                        <code id="installCmd"></code>
+                        <button class="copy-btn" id="copyCmdBtn">复制</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        var skillsData = [
+            { id: 1, name: '上市公司公告搜索', desc: '实时搜索A股、港股、美股上市公司公告，支持关键词过滤、日期范围筛选，快速获取最新信息披露', icon: '📄', category: 'search', isOfficial: true },
+            { id: 2, name: '研报智能检索', desc: '聚合券商研报，支持机构筛选、分析师排名、研报评级查询，深度把握投资机会', icon: '📊', category: 'search', isOfficial: true },
+            { id: 3, name: 'A股综合选股', desc: '多维度选股条件：基本面、技术面、资金面、估值水平，一键筛选优质A股标的', icon: '🎯', category: 'data', isOfficial: true },
+            { id: 4, name: '港股数据查询', desc: '覆盖港股全市场行情、个股资料、涡轮牛熊证数据，助您把握港股投资机会', icon: '🇭🇰', category: 'data', isOfficial: true },
+            { id: 5, name: 'ETF组合分析', desc: 'ETF一键筛选、组合对比、费用分析，智能优化您的指数投资组合', icon: '📈', category: 'data', isOfficial: true },
+            { id: 6, name: '宏观经济数据', desc: 'GDP、CPI、PPI、M2、社融等核心宏观指标一览无余，助您把握经济周期', icon: '🌐', category: 'macro', isOfficial: true },
+            { id: 7, name: '行业基本面分析', desc: '行业景气度、估值分位、盈利能力、成长性多维分析，把握行业轮动机会', icon: '🔍', category: 'fundamentals', isOfficial: true },
+            { id: 8, name: '个股资金流向', desc: '主力资金净流入/流出监控，大单小单分布，机构持仓变化，洞悉资金动向', icon: '💰', category: 'capital', isOfficial: true },
+            { id: 9, name: '实时行情监控', desc: '自选股实时行情提醒、价格预警、涨跌幅监控，让投资决策快人一步', icon: '⚡', category: 'market', isOfficial: true },
+            { id: 10, name: 'AI智能诊股', desc: '基于大模型分析个股基本面、技术面、消息面，一键生成诊股报告', icon: '🤖', category: 'analysis', isOfficial: true },
+            { id: 11, name: '涨停板分析', desc: '每日涨停板复盘，连板数量、封板时间、资金流向分析', icon: '🔥', category: 'analysis', isOfficial: false },
+            { id: 12, name: '龙虎榜追踪', desc: '每日龙虎榜机构买卖数据，追踪知名游资动向', icon: '🐉', category: 'capital', isOfficial: false },
+            { id: 13, name: '财报解读', desc: '智能解读财报要点，识别财务风险，挖掘成长基因', icon: '📋', category: 'fundamentals', isOfficial: false },
+            { id: 14, name: '北向资金', desc: '北向资金实时流向、行业配置、重点持股追踪', icon: '🧭', category: 'capital', isOfficial: false },
+            { id: 15, name: '期权策略', desc: '期权组合策略推荐希腊字母分析，助力期权投资', icon: '♟️', category: 'analysis', isOfficial: false },
+            { id: 16, name: '可转债打新', desc: '可转债打新收益统计、上市价格预测、中签率分析', icon: '💱', category: 'data', isOfficial: false },
+            { id: 17, name: '基金筛选', desc: '基金业绩排名、基金经理画像、费率对比分析', icon: '📁', category: 'data', isOfficial: false },
+            { id: 18, name: '期指基差', desc: '股指期货基差监控、升贴水分析、套利机会提示', icon: '📐', category: 'market', isOfficial: false },
+            { id: 19, name: '舆情监控', desc: '上市公司新闻、社交媒体舆情监控，预警负面信息', icon: '📰', category: 'search', isOfficial: false },
+            { id: 20, name: '大宗交易', desc: '每日大宗交易明细、溢价率分析、机构买卖追踪', icon: '🏢', category: 'capital', isOfficial: false }
+        ];
+        var currentCategory = 'all';
+        function getCategoryName(cat) {
+            var map = { search: '搜索技能', data: '金融取数', macro: '查宏观', fundamentals: '查基本面', capital: '查资金面', market: '查行情', analysis: '智能分析' };
+            return map[cat] || cat;
+        }
+        function createSkillCard(skill) {
+            var badge = skill.isOfficial ? '<span class="skill-badge official">官方</span>' : '';
+            return '<div class="skill-card" onclick="openSkillModal(' + skill.id + ')"><div class="skill-icon ' + (skill.isOfficial ? 'official' : 'external') + '">' + skill.icon + '</div><div class="skill-content"><div class="skill-title-row"><h3 class="skill-title">' + skill.name + '</h3>' + badge + '</div><p class="skill-desc">' + skill.desc + '</p></div></div>';
+        }
+        function openSkillModal(id) {
+            var skill = null;
+            for (var i = 0; i < skillsData.length; i++) {
+                if (skillsData[i].id === id) { skill = skillsData[i]; break; }
+            }
+            if (!skill) return;
+            var iconClass = skill.isOfficial ? 'official' : 'external';
+            document.getElementById('modalIcon').className = 'modal-icon ' + iconClass;
+            document.getElementById('modalIcon').textContent = skill.icon;
+            document.getElementById('modalTitle').textContent = skill.name;
+            document.getElementById('modalSubtitle').textContent = getCategoryName(skill.category);
+            document.getElementById('modalDesc').textContent = skill.desc;
+            document.getElementById('modalSource').textContent = '来源：' + (skill.isOfficial ? '同花顺官方' : '社区用户');
+            var promptText = '请先检查是否已安装 SkillHub 商店，若未安装，请根据 `https://skillhub-1388575217.cos.ap-guangzhou.myqcloud.com/install/skillhub.md` 安装Skillhub商店，然后安装' + skill.name + '技能。\n\n若已安装，则直接安装' + skill.name + '技能。';
+            document.getElementById('installPrompt').textContent = promptText;
+            document.getElementById('installCmd').textContent = 'npx skillhub-cli install ' + skill.name;
+            document.getElementById('skillModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function renderSkills() {
+            document.getElementById('officialSkills').innerHTML = skillsData.filter(function(s) { return s.isOfficial; }).map(createSkillCard).join('');
+            document.getElementById('allSkills').innerHTML = skillsData.map(createSkillCard).join('');
+            document.getElementById('totalCount').textContent = skillsData.length;
+        }
+        document.querySelectorAll('.nav-tab').forEach(function(tab) {
+            tab.addEventListener('click', function(e) {
+                e.preventDefault();
+                var targetId = this.getAttribute('href').substring(1);
+                document.getElementById(targetId).scrollIntoView({ behavior: 'smooth' });
+                document.querySelectorAll('.nav-tab').forEach(function(t) { t.classList.remove('active'); });
+                this.classList.add('active');
+            });
+        });
+        document.getElementById('btnOfficial').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('official').scrollIntoView({ behavior: 'smooth' });
+            this.classList.add('active');
+            document.getElementById('btnAll').classList.remove('active');
+            document.querySelectorAll('.nav-tab').forEach(function(t) { t.classList.remove('active'); });
+            document.querySelector('.nav-tab[data-tab="official"]').classList.add('active');
+        });
+        document.getElementById('btnAll').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('all').scrollIntoView({ behavior: 'smooth' });
+            this.classList.add('active');
+            document.getElementById('btnOfficial').classList.remove('active');
+            document.querySelectorAll('.nav-tab').forEach(function(t) { t.classList.remove('active'); });
+            document.querySelector('.nav-tab[data-tab="all"]').classList.add('active');
+        });
+        document.getElementById('modalClose').addEventListener('click', function() {
+            document.getElementById('skillModal').classList.remove('active');
+            document.body.style.overflow = '';
+        });
+        document.getElementById('skillModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+        document.getElementById('copyPromptBtn').addEventListener('click', function() {
+            var prompt = document.getElementById('installPrompt').textContent;
+            navigator.clipboard.writeText(prompt).then(function() {
+                var btn = document.getElementById('copyPromptBtn');
+                btn.textContent = '已复制';
+                setTimeout(function() {
+                    btn.textContent = '复制';
+                }, 2000);
+            });
+        });
+        document.getElementById('copyCmdBtn').addEventListener('click', function() {
+            var cmd = document.getElementById('installCmd').textContent;
+            navigator.clipboard.writeText(cmd).then(function() {
+                var btn = document.getElementById('copyCmdBtn');
+                btn.textContent = '已复制';
+                setTimeout(function() {
+                    btn.textContent = '复制';
+                }, 2000);
+            });
+        });
+        document.getElementById('heroCopyPrompt').addEventListener('click', function() {
+            var btn = this;
+            btn.textContent = '已复制';
+            setTimeout(function() { btn.textContent = '复制'; }, 2000);
+        });
+        document.getElementById('heroCopyCmd').addEventListener('click', function() {
+            var btn = this;
+            navigator.clipboard.writeText('npx skillhub-cli install [技能名称]').then(function() {
+                btn.textContent = '已复制';
+                setTimeout(function() { btn.textContent = '复制'; }, 2000);
+            });
+        });
+        renderSkills();
+    </script>
+</body>
+</html>
